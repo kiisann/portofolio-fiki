@@ -96,7 +96,7 @@
     { id: 'all', idLabel: 'Semua', enLabel: 'All' },
     { id: 'web', idLabel: 'Full-Stack Web', enLabel: 'Full-Stack Web' },
     { id: 'mobile', idLabel: 'Mobile', enLabel: 'Mobile' },
-    { id: 'gis', idLabel: 'WebGIS & Desktop', enLabel: 'WebGIS & Desktop' }
+    { id: 'gis', idLabel: 'AI, WebGIS & Desktop', enLabel: 'AI, WebGIS & Desktop' }
   ];
 
   const projects = [
@@ -210,6 +210,43 @@
       tags: ['JavaScript', 'Node.js', 'Turso / LibSQL', 'SQLite', 'QGIS', 'REST API', 'Vercel'],
       github: 'https://github.com/kiisann/WebGIS_VektorMalariaDBD_PSW',
       live: 'https://vektormalariadbd.vercel.app'
+    },
+    {
+      id: 'hemofuzzy',
+      category: 'gis',
+      year: 'Des 2026',
+      roleType: 'contributor',
+      role: { id: 'Perancang & Penguji · Live di Vercel', en: 'Designer & Tester · Live on Vercel' },
+      title: 'HemoFuzzy (Sistem Pakar Skrining Anemia)',
+      summary: {
+        id: 'Sistem pakar web berbasis Fuzzy Logic Mamdani dan ambang batas WHO 2024 untuk skrining keparahan serta morfologi anemia dari hasil laboratorium darah lengkap (CBC).',
+        en: 'Web-based expert system applying Fuzzy Logic Mamdani and WHO 2024 hemoglobin cutoffs for early screening of anemia severity and red blood cell morphology from CBC lab results.'
+      },
+      highlights: {
+        id: [
+          'Merancang variabel fuzzy CBC (Hb, MCV, MCH, MCHC), fungsi keanggotaan, 12 aturan IF-THEN, & defuzzifikasi Centroid',
+          'Validasi manual vs program galat < 0,001%, uji fungsional 10/10, & evaluasi 1.421 data Anemia Dataset Kaggle'
+        ],
+        en: [
+          'Designed CBC fuzzy variables (Hb, MCV, MCH, MCHC), membership functions, 12 IF-THEN rules, & Centroid defuzzification',
+          'Validated against manual math (< 0.001% error), 10/10 functional tests, & evaluated on 1,421 Kaggle dataset records'
+        ]
+      },
+      details: {
+        id: [
+          'Merancang basis pengetahuan sistem pakar skrining anemia mengacu standar WHO 2024 dengan 4 parameter CBC (Hb pria/wanita, MCV, MCH, MCHC), 9 aturan utama, dan 3 aturan fallback berbobot.',
+          'Menyusun validasi analitik manual terhadap mesin inferensi Python (NumPy + FastAPI) dengan galat relatif 0,0000% hingga 0,0005% serta pemetaan morfologi sel darah merah (Mikrositik Hipokromik, Normositik Normokromik, Makrositik).',
+          'Melakukan pengujian fungsional 10 skenario ekstrem/transisi (100% sesuai) dan evaluasi batch pada 1.421 data pasien Anemia Dataset Kaggle di aplikasi web HemoFuzzy (uasispak.vercel.app).'
+        ],
+        en: [
+          'Designed the WHO 2024 anemia screening knowledge base covering 4 CBC inputs (gender-specific Hb, MCV, MCH, MCHC), 9 core rules, and 3 weighted fallback rules.',
+          'Verified the Python (NumPy + FastAPI) inference engine against manual analytical calculations (< 0.001% relative error) and red blood cell morphology classification.',
+          'Executed 10 edge/transition functional test cases (100% accuracy) and batch evaluation across 1,421 Kaggle Anemia Dataset records on HemoFuzzy (uasispak.vercel.app).'
+        ]
+      },
+      tags: ['Python', 'NumPy', 'FastAPI', 'Fuzzy Mamdani', 'WHO 2024', 'Vercel'],
+      github: null,
+      live: 'https://uasispak.vercel.app'
     },
     {
       id: 'roadresq-mobile',
@@ -487,7 +524,7 @@
     },
     {
       title: { id: 'Hard Skills: Framework & Teknologi', en: 'Hard Skills: Frameworks & Technologies' },
-      items: ['Laravel', 'Flutter', 'Jetpack Compose', 'Node.js', 'Bootstrap 5', 'Tailwind CSS', 'Leaflet.js', 'REST API']
+      items: ['Laravel', 'FastAPI', 'Flutter', 'Jetpack Compose', 'Node.js', 'NumPy', 'Bootstrap 5', 'Tailwind CSS', 'Leaflet.js', 'REST API']
     },
     {
       title: { id: 'Hard Skills: Database, Cloud & Tools', en: 'Hard Skills: Databases, Cloud & Tools' },
@@ -509,8 +546,8 @@
 
   function updateCvLinks() {
     const isEn = currentLang === 'en';
-    const pdfHref = isEn ? '../CV/CV_Fiki_Sulistiawan_EN.pdf' : '../CV/CV_Fiki_Sulistiawan_ID.pdf';
-    const htmlHref = isEn ? '../CV/CV_Fiki_Sulistiawan_EN.html' : '../CV/CV_Fiki_Sulistiawan_ID.html';
+    const pdfHref = isEn ? 'assets/cv/CV_Fiki_Sulistiawan_EN.pdf' : 'assets/cv/CV_Fiki_Sulistiawan_ID.pdf';
+    const htmlHref = isEn ? 'assets/cv/CV_Fiki_Sulistiawan_EN.html' : 'assets/cv/CV_Fiki_Sulistiawan_ID.html';
     ['nav-cv-link', 'drawer-cv-link', 'hero-cv-pdf'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.setAttribute('href', pdfHref);
@@ -575,7 +612,7 @@
         </div>
         <div class="project-actions">
           <button type="button" class="btn btn-secondary" data-open-project="${p.id}">${dict['btn.detail']}</button>
-          <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-ghost">${dict['btn.github']}</a>
+          ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener" class="btn btn-ghost">${dict['btn.github']}</a>` : ''}
           ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="btn btn-primary">${dict['btn.live']} ↗</a>` : ''}
         </div>
       </article>
@@ -608,7 +645,7 @@
         ${p.tags.map(t => `<span class="tech-tag">${t}</span>`).join('')}
       </div>
       <div class="project-actions">
-        <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-secondary">${dict['btn.github']} ↗</a>
+        ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener" class="btn btn-secondary">${dict['btn.github']} ↗</a>` : ''}
         ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="btn btn-primary">${dict['btn.live']} ↗</a>` : ''}
       </div>
     `;

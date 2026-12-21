@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATS Resume - Fiki Sulistiawan (English)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, Helvetica, sans-serif;
+      color: #000000;
+      background: #e5e7eb;
+      font-size: 7.95pt;
+      line-height: 1.33;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111827;
+      color: #f9fafb;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .toolbar-badge {
+      background: #374151;
+      color: #f9fafb;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #4b5563;
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 6px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn:hover { background: #374151; }
+
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto 32px;
+      background: #ffffff;
+      padding: 9.5mm 13mm 9mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 6.5px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid #000000;
+    }
+
+    h1 {
+      font-size: 15.5pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #000000;
+      line-height: 1.18;
+    }
+
+    .contact {
+      font-size: 7.7pt;
+      color: #111111;
+      margin-top: 2.5px;
+      line-height: 1.4;
+    }
+
+    .contact a {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 5.5px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 8.45pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #000000;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 1.2px;
+      margin-bottom: 4px;
+    }
+
+    .summary {
+      font-size: 7.75pt;
+      color: #111111;
+      text-align: justify;
+    }
+
+    .entry {
+      margin-bottom: 4.2px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .entry-title {
+      font-size: 8.1pt;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .entry-date {
+      font-size: 7.65pt;
+      font-weight: 600;
+      color: #000000;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-sub {
+      font-size: 7.4pt;
+      font-style: italic;
+      color: #222222;
+      margin-top: 0.5px;
+    }
+
+    .entry-sub a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    ul {
+      margin-top: 1.5px;
+      padding-left: 14px;
+    }
+
+    li {
+      font-size: 7.65pt;
+      color: #111111;
+      margin-bottom: 1.2px;
+      text-align: justify;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .plain-list {
+      margin-top: 0;
+      padding-left: 14px;
+    }
+
+    .plain-list li {
+      text-align: left;
+      margin-bottom: 1.4px;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 7.55pt;
+      margin-bottom: 1.5px;
+    }
+
+    .cert-row:last-child {
+      margin-bottom: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page {
+        width: 210mm;
+        min-height: auto;
+        margin: 0;
+        padding: 8mm 12mm 7.5mm;
+        box-shadow: none;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span>ATS-Friendly Resume Â· Fiki Sulistiawan</span>
+      <span class="toolbar-badge">Poppins Â· Standard ATS (EN)</span>
+    </div>
+    <div class="toolbar-actions">
+      <a class="btn" href="CV_Fiki_Sulistiawan_ID.html">Indonesian Version</a>
+      <a class="btn" href="../../index.html">Open Portfolio</a>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>FIKI SULISTIAWAN</h1>
+      <div class="contact">
+        South Lampung, Indonesia | +62 812-7359-9177 | <a href="mailto:fikisulistiawan@gmail.com">fikisulistiawan@gmail.com</a> | <a href="https://github.com/kiisann" target="_blank" rel="noopener">github.com/kiisann</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p class="summary">
+        Fifth-semester Computer Science undergraduate at Universitas Lampung (GPA 3.88/4.00) focused on Software Engineering. Experienced in designing and developing web applications, mobile apps, WebGIS systems, and managing relational and cloud databases using collaborative Git workflows. Active Teaching Assistant and student organization leader committed to building reliable, well-structured, and impactful software products.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">Universitas Lampung, Bandar Lampung</div>
+          <div class="entry-date">2024 - Present</div>
+        </div>
+        <div class="entry-sub">B.Sc. in Computer Science (Semester 5), Faculty of Mathematics and Natural Sciences | GPA: 3.88/4.00</div>
+      </div>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">SMA Negeri 2 Kotabumi, North Lampung</div>
+          <div class="entry-date">2021 - 2024</div>
+        </div>
+        <div class="entry-sub">Natural Sciences Major (IPA)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Academic and Organizational Experience</h2>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">Teaching Assistant, Data Structures and Statistics</div>
+          <div class="entry-date">Sep 2025 - Jun 2026</div>
+        </div>
+        <div class="entry-sub">Basic Computing Laboratory, Department of Computer Science, Universitas Lampung</div>
+        <ul>
+          <li>Guided undergraduate lab sessions for Data Structures (Even Semester 2025/2026) and Statistics (Odd Semester 2025/2026), assisting students with code debugging and lab assignment evaluations.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">Academic Division Member and Executive Secretary of Project Showcase</div>
+          <div class="entry-date">Jan 2025 - Dec 2025</div>
+        </div>
+        <div class="entry-sub">Computer Science Student Association (HIMAKOM), Universitas Lampung</div>
+        <ul>
+          <li>Served as Executive Secretary (Sekretaris Pelaksana) for Project Showcase, managing committee administration, meeting minutes, official correspondence, and cross-division coordination.</li>
+          <li>Contributed to planning and executing HIMAKOM Academic Division programs to support students' academic and technical growth.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">RoadResQ Web (Lampung Public Infrastructure Reporting System)</div>
+          <div class="entry-date">Dec 2026</div>
+        </div>
+        <div class="entry-sub">Contributor | Laravel, PostgreSQL, Docker, Leaflet.js | <a href="https://github.com/BachtiarNugrahaAjalah/RoadResQ-Web" target="_blank" rel="noopener">github.com/BachtiarNugrahaAjalah/RoadResQ-Web</a></div>
+        <ul>
+          <li>Contributed to a multi-role public infrastructure reporting and monitoring platform featuring interactive maps, PDF/XLSX reporting, and Docker containerization.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">Service Marketplace Platform (Escrow and Workspace)</div>
+          <div class="entry-date">Nov 2026 - Dec 2026</div>
+        </div>
+        <div class="entry-sub">Contributor | Laravel, PostgreSQL, Bootstrap 5, Midtrans | <a href="https://github.com/Nicholasdeva/SistemPenjualanJasa" target="_blank" rel="noopener">github.com/Nicholasdeva/SistemPenjualanJasa</a> | <a href="https://sistempenjualanjasa.wasmer.app" target="_blank" rel="noopener">sistempenjualanjasa.wasmer.app</a></div>
+        <ul>
+          <li>Developed reusable UI components, buyer portal modules, and an order collaboration workspace for an Escrow-based service marketplace web application.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">Atlas Vektor Pesawaran (Malaria and Dengue Risk WebGIS)</div>
+          <div class="entry-date">Dec 2026</div>
+        </div>
+        <div class="entry-sub">Creator | JavaScript, Node.js, SQLite, Turso, QGIS, Vercel | <a href="https://vektormalariadbd.vercel.app" target="_blank" rel="noopener">vektormalariadbd.vercel.app</a></div>
+        <ul>
+          <li>Built an interactive WebGIS covering 11 sub-districts of Pesawaran Regency with weighted risk scoring, period simulations via REST API, and vector PNG/PDF map export.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">HemoFuzzy (Anemia Screening Expert System with Fuzzy Logic Mamdani)</div>
+          <div class="entry-date">Dec 2026</div>
+        </div>
+        <div class="entry-sub">System Designer and Tester | Python, NumPy, FastAPI, Fuzzy Logic Mamdani, Vercel | <a href="https://uasispak.vercel.app" target="_blank" rel="noopener">uasispak.vercel.app</a></div>
+        <ul>
+          <li>Designed the Fuzzy Mamdani knowledge base and inference model (12 IF-THEN rules, WHO 2024 thresholds) for CBC-based anemia severity and morphology screening, validated across 1,421 patient records.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row-top">
+          <div class="entry-title">RoadResQ Mobile (Android Road Damage Reporting App)</div>
+          <div class="entry-date">2026</div>
+        </div>
+        <div class="entry-sub">Contributor | Kotlin, Jetpack Compose, Firebase | <a href="https://github.com/BachtiarNugrahaAjalah/RoadResQ" target="_blank" rel="noopener">github.com/BachtiarNugrahaAjalah/RoadResQ</a></div>
+        <ul>
+          <li>Contributed to a native Android application built with Jetpack Compose and Firebase integration for authentication, user report management, and admin search.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="plain-list">
+        <li><strong>Hard Skills (Programming Languages):</strong> PHP, JavaScript, Dart, Kotlin, Python, Java, C++, SQL, HTML5, CSS3</li>
+        <li><strong>Hard Skills (Frameworks and Technologies):</strong> Laravel, FastAPI, Flutter, Jetpack Compose, Node.js, NumPy, Bootstrap 5, Tailwind CSS, Leaflet.js, REST API</li>
+        <li><strong>Hard Skills (Databases, Cloud and Tools):</strong> PostgreSQL, MySQL, SQLite, Turso, Firebase, Docker, Nginx, Vercel, Git, GitHub, QGIS, Figma</li>
+        <li><strong>Soft Skills:</strong> Problem Solving, Critical Thinking, Teamwork, Technical Communication, Time Management, Fast Adaptability, Organizational Leadership</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <div class="cert-row">
+        <span>Teaching Assistant Certificate, Data Structures, FMIPA Universitas Lampung (No. 3551/UN26.17/KM/2026)</span>
+        <span class="entry-date">Jun 2026</span>
+      </div>
+      <div class="cert-row">
+        <span>HIMAKOM Academic Division Member Certificate 2025, FMIPA Universitas Lampung (No. 85/UN26.17/KM/2026)</span>
+        <span class="entry-date">Jan 2026</span>
+      </div>
+      <div class="cert-row">
+        <span>Teaching Assistant Certificate, Statistics, FMIPA Universitas Lampung (No. 8961/UN26.17/DT/2025)</span>
+        <span class="entry-date">Dec 2025</span>
+      </div>
+      <div class="cert-row">
+        <span>Provincial UI/UX Workshop Participant, Digital Business FEB Unila &amp; UXID Lampung (No. 10392/UN26.11/TU.00.00/2024)</span>
+        <span class="entry-date">2024</span>
+      </div>
+      <div class="cert-row">
+        <span>Digital Marketing Webinar 2024 Participant, HIMAKOM FMIPA Universitas Lampung</span>
+        <span class="entry-date">Oct 2024</span>
+      </div>
+      <div class="cert-row">
+        <span>Graphic Design Training 2024 Participant, HIMAKOM FMIPA Universitas Lampung</span>
+        <span class="entry-date">Sep 2024</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
